@@ -1,0 +1,37 @@
+Task: Add Support for Custom Border Styles in Markdown Tables
+Background
+Rich already renders Markdown tables using its internal table logic (via rich.markdown and rich.table). However, users frequently want more control over the visual style of these rendered tables — particularly the border/box style — to match the rest of their application's terminal UI (e.g., using box.MINIMAL, box.SIMPLE_HEAD, box.ROUNDED, or a custom Box).
+Currently, the Markdown class hardcodes or uses a default box style for tables, with no easy way to customize it from the Markdown renderer.
+
+Requirements:
+
+Extend the rich.markdown.Markdown class (and any related classes) to accept an optional table_box parameter (of type Optional[box.Box] or str for common box names).
+When rendering Markdown tables, apply the specified table_box (fall back to the current default if not provided).
+Ensure this works for:
+Tables with headers
+Tables without headers
+
+Update the public API so users can do something like:Pythonfrom rich.console import Console
+from rich.markdown import Markdown
+from rich import box
+
+console = Console()
+md = Markdown(
+    markdown_content,
+    table_box=box.MINIMAL_DOUBLE_HEAD   # or box.SIMPLE, box.ROUNDED, None, etc.
+)
+console.print(md)
+Add or update tests in the existing test suite (tests/test_markdown.py or similar) to verify:
+The table renders with the custom box style.
+Default behavior is unchanged.
+Round-trip consistency for common cases.
+
+
+Success Criteria (Programmatically Verifiable)
+
+Existing tests continue to pass.
+New tests pass when checking rendered output (e.g., via console.capture() and string assertions on border characters).
+The change is backward-compatible.
+No breaking changes to other Markdown features (code blocks, lists, emphasis, etc.).
+
+This is a realistic enhancement that many CLI tool authors would request, requires understanding the Markdown parser/renderer, Table rendering pipeline, and test infrastructure across multiple files.

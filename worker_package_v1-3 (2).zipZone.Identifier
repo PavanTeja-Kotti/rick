@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://app.dataannotation.tech/
+HostUrl=https://gondor-active-storage-uploads-bucket.s3.us-east-2.amazonaws.com/custom_files/46df81da-16f8-4b71-8254-f3f8706c41f9.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAULRH5S6YDBZ4MR56%2F20260613%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20260613T100815Z&X-Amz-Expires=7200&X-Amz-SignedHeaders=host&X-Amz-Signature=3c32de2cda8964f1f59459ac1e3a5ebd12640f444847888f015c9994d00fd33c
